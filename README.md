@@ -1,85 +1,56 @@
+<div align="center">
+<img src="icons/seal.svg" width="112" alt="">
+
 # Kathisma Psalter
 
-A Progressive Web App for reading the complete Orthodox Psalter across 20 Kathismata and 60 Staseis. It remembers your place, resumes at the next Stasis on reopen, works offline, and is built with no frameworks and no build step.
+*The Contemplative Edition*
 
-![PWA](https://img.shields.io/badge/PWA-offline--capable-5a189a) ![Vanilla JS](https://img.shields.io/badge/JS-vanilla%20ES%20modules-f7df1e) ![Licence](https://img.shields.io/badge/licence-MIT-blue)
+Twenty Kathismata · Sixty Staseis · One Psalter
 
-## Features
+![Offline reader](https://img.shields.io/badge/PWA-offline-842c25)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-906421)
+![Licence](https://img.shields.io/badge/code-MIT-38251e)
+</div>
 
-- **Complete Psalter**: all 151 Psalms divided into 20 Kathismata, each of three Staseis (60 in total), read in a continuous cycle that tracks which cycle you are on.
-- **Dual numbering**: toggle between Septuagint (LXX, Greek/Slavonic) and Masoretic (Hebrew/KJV) as your primary system; the alternate is always shown beneath the heading. Handles all divergence points correctly: LXX 9 = MT 9-10, LXX 113 = MT 114-115, LXX 114-115 = MT 116, LXX 146-147 = MT 147.
-- **Psalm 151**: the supernumerary psalm from the Septuagint is available as an appendix reading, outside the 60-stasis cycle.
-- **Reading position**: completing a Stasis (via the checkmark button) advances your saved position to the next one. Back and forward navigation does not move your saved position.
-- **Offline after first visit**: a service worker precaches the app shell; psalm JSON is cached as you read.
-- **Classical typography**: self-hosted EB Garamond (SIL OFL), warm parchment light theme, deep charcoal dark theme, drop caps, old-style figures, and gentle entrance animations.
-- **Mobile-first**: safe-area insets for notched phones, 44px touch targets, auto-hiding bars on scroll.
-- **Settings**: primary numbering, light/dark/auto theme, font size, Alleluia after doxology toggle, reading plan reset.
+A quiet English Psalter for private prayer. Begin with a single Stasis. Return to the verse where you paused, or put the controls away and read by the light of the page.
 
-## Screenshots
+**Review branch.** The inherited transcription has known discrepancies, including a reversal in Psalm 7 and a missing opening in Psalm 71. Read the [textual findings](review/text.md) before quoting this edition. [Critics’ report and screenshots](review/assessment.md) · [Liturgical proposals](review/liturgy.md) · [Numbering review](review/numbering.md)
 
-| Home | Reader | Plan |
-|------|--------|------|
-| Continue card with Stasis and cycle info | Psalm text with drop cap and doxology | All 20 Kathismata, expandable |
+<p align="center">
+<img src="review/home-412.png" width="31%" alt="Parchment home screen">
+<img src="review/reader-412.png" width="31%" alt="Psalm 1 in the reader">
+<img src="review/search-412.png" width="31%" alt="Phrase search across the Psalter">
+</p>
 
-## Run locally
+## Reading and returning
 
-Any static file server works. A server is required (not `file://`) because ES modules and the service worker both need HTTP.
+- **Continue** reopens your current Stasis. Complete it to advance. Browsing another reading leaves your place intact unless you explicitly move it.
+- **Quiet** hides the controls. Tap the page or press Escape to return. Reading tools offer type size, line spacing, column width, numbering and colour. Fullscreen and screen wake lock appear on supported devices.
+- **Psalms** searches the entire text. Try `Miserere`, `have mercy`, `LXX 50` or `MT 51`. The primary Psalm number is a preference. Verse links retain the local labels described in the guide.
+- **Bookmarks** are private to the browser. Tap an italic heading or verse to save it or copy its link. The two local 13s in Psalm 144 have distinct addresses.
+- **Settings** offers continuous reading, daily rhythms of one or three Staseis and a custom count. You can export or restore a JSON backup. Keep a copy before clearing site data.
+- **Psalm 151** is available separately in the appendix. It never moves the cycle forward.
 
-```bash
-python3 -m http.server 8123
-```
+## Reading offline
 
-Then open `http://localhost:8123`.
+Visit on HTTPS or localhost. Wait for **Available offline · 151 Psalms** before disconnecting. Installation uses a versioned cache for the reader, local typefaces, structure and all 151 Psalm files. External reference links need a connection. Browsers may evict website data, so check readiness again before travelling.
 
-## Deploy to GitHub Pages
+## Local development
 
-1. Push to GitHub.
-2. In repository Settings, enable **Pages** from the root of your chosen branch.
-3. The `.nojekyll` file at the repo root ensures all assets load correctly under the `username.github.io/repo/` subpath.
+Serve this directory using `python3 -m http.server 8123` and open [localhost](http://localhost:8123/). No build step, package manager or runtime CDN is needed. For GitHub Pages, serve the repository root. Keep all asset paths relative and change the cache edition in `sw.js` whenever deploying revised assets.
 
-No build step needed. The repository is served as-is.
+| Check | Command |
+|---|---|
+| All Psalm mappings, Stasis boundaries and row coverage | `node scripts/check.mjs` with Node 22.12+ |
+| Compare current text against the frozen Brenton collation | `python3 scripts/audit_text.py` |
+| Fail while editorial exceptions remain | `python3 scripts/audit_text.py --strict` |
+| Reader journeys and server outage, four viewports | `python3 scripts/reader_test.py` with Playwright Python and WebKit |
+| Regenerate browser captures | `python3 scripts/reader_test.py /tmp/psalter-captures` |
 
-## Project structure
+The reader starts in `js/app.js`. Text lookup and search live in `js/library.js`, reading state in `js/preferences.js`, and offline verification in `js/offline.js`. The historical importer is unsuitable for overwriting the corpus. Review the [audit](review/text.md) before any new import.
 
-```
-/
-├── index.html                  App shell
-├── manifest.webmanifest        PWA manifest
-├── sw.js                       Service worker (cache-first + stale-while-revalidate)
-├── .nojekyll                   GitHub Pages: disable Jekyll
-├── css/
-│   ├── reset.css
-│   ├── tokens.css              CSS custom properties (colours, spacing, radii)
-│   ├── typography.css          Font faces, type scale, ligatures
-│   ├── layout.css              Grid shell, reader column, bars, cards
-│   └── animations.css          Verse entrance, cross-fade transitions
-├── js/
-│   ├── app.js                  Entry: SW registration, routing, screen renderers
-│   ├── router.js               Hash router (#/, #/read/:k/:s, #/plan, #/settings)
-│   ├── render.js               DOM rendering for a Stasis (psalms, doxology)
-│   ├── plan.js                 Structure loader, next()/previous() traversal
-│   ├── numbering.js            LXX to Masoretic mapping and display labels
-│   ├── state.js                Persistent reading position, settings, history
-│   └── storage.js              localStorage wrapper with in-memory fallback
-├── data/
-│   ├── structure.json          20 Kathismata, 60 Staseis, psalm ranges
-│   └── psalms/lxx/001.json     One JSON file per psalm (001-151)
-├── fonts/                      Self-hosted EB Garamond woff2 (SIL OFL)
-├── icons/                      favicon.svg, icon-192.png, icon-512.png, maskable
-└── scripts/
-    └── fetch_psalms.py         One-off scraper used to populate psalm JSON (not shipped)
-```
+## Sources and licences
 
-## Text source
+The inherited text is based on [Sir Lancelot Brenton’s English Septuagint](https://ebible.org/eng-Brenton/PSA001.htm), a public-domain translation. The reader preserves the existing short doxology and optional Alleluia. The [office table prototype](review/offices.html) is for editorial review only. It is separate from the reader and can be inspected through the local server.
 
-Psalm text from the public-domain **Brenton Septuagint** translation (1851), sourced via ebible.org. The Brenton follows Septuagint numbering and versification, which matches the Kathisma structure directly.
-
-## Tech constraints
-
-- Vanilla ES modules, HTML, and CSS only. No React, no Vue, no Tailwind, no jQuery, nothing from a CDN.
-- No build step, no bundler, no transpiler, no npm.
-- All paths are relative so the app works under any `username.github.io/repo/` subpath.
-
-## Licence
-
-Code: MIT. EB Garamond font: SIL Open Font Licence 1.1. Psalm text: public domain.
+Code · MIT. Self-hosted EB Garamond · SIL Open Font Licence 1.1.
