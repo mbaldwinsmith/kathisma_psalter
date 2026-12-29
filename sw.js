@@ -1,81 +1,47 @@
-const CACHE_VERSION = 'psalter-v7';
-
-const PRECACHE = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './css/reset.css',
-  './css/tokens.css',
-  './css/typography.css',
-  './css/layout.css',
-  './css/animations.css',
-  './js/app.js',
-  './js/state.js',
-  './js/plan.js',
-  './js/numbering.js',
-  './js/render.js',
-  './js/router.js',
-  './js/storage.js',
-  './data/structure.json',
-  './icons/favicon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './fonts/EBGaramond-Regular.woff2',
-  './fonts/EBGaramond-Italic.woff2',
-  './fonts/EBGaramond-SemiBold.woff2',
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' }))))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', event => {
-  const { request } = event;
-  const url = new URL(request.url);
-
-  // Only handle same-origin requests
-  if (url.origin !== location.origin) return;
-
-  // Psalm JSON: stale-while-revalidate
-  if (url.pathname.includes('/data/psalms/')) {
-    event.respondWith(staleWhileRevalidate(request));
-    return;
-  }
-
-  // Everything else: cache-first
-  event.respondWith(cacheFirst(request));
-});
-
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response.ok) {
-    const cache = await caches.open(CACHE_VERSION);
-    cache.put(request, response.clone());
-  }
-  return response;
+const root = new URL('./',self.location.href).href
+const prefix = 'kathisma:'+root+':'
+const cacheName=prefix+'edition-2'
+const paths=['./','index.html','manifest.webmanifest','css/book.css','icons/seal.svg',
+ ...['192','512','maskable-512'].map(x=>'icons/icon-'+x+'.png'),
+ ...['Regular','Italic','SemiBold'].map(x=>'fonts/EBGaramond-'+x+'.woff2'),
+ ...['app','preferences','library','numbering','offline','guide'].map(x=>'js/'+x+'.js'),
+ 'data/structure.json',...Array.from({length:151},(_,i)=>'data/psalms/lxx/'+String(i+1).padStart(3,'0')+'.json')]
+const urls=paths.map(path=>new URL(path,root).href)
+async function fill(check=false){
+ const cache=await caches.open(cacheName)
+ const known=new Set(check?(await cache.keys()).map(r=>r.url):[])
+ const todo=urls.filter(u=>!known.has(u))
+ await Promise.all(Array.from({length:6},async()=>{
+   while(todo.length){
+     const url=todo.shift()
+     const res=await fetch(url,{cache:'reload'})
+     if(!res.ok)throw Error(url)
+     if(url.endsWith('.json')){
+       const data=await res.clone().json()
+       if(url.includes('/lxx/')&&!data.verses?.length)throw Error(url)
+     }
+     await cache.put(url,res)
+   }
+ }))
 }
-
-async function staleWhileRevalidate(request) {
-  const cache = await caches.open(CACHE_VERSION);
-  const cached = await cache.match(request);
-  const networkPromise = fetch(request).then(response => {
-    if (response.ok) cache.put(request, response.clone());
-    return response;
-  });
-  return cached || networkPromise;
-}
+self.addEventListener('install',e=>e.waitUntil(fill().then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim()
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key)
+})()))
+self.addEventListener('message',e=>{
+ if(e.data==='verify')e.waitUntil(fill(true).then(()=>e.ports[0].postMessage(true),()=>e.ports[0].postMessage(false)))
+})
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url)
+ url.hash=''
+ if(e.request.mode==='navigate')url.search=''
+ if(e.request.method!=='GET'||!urls.includes(url.href))return
+ e.respondWith(caches.open(cacheName).then(async cache=>{
+   const hit=await cache.match(url.href)
+   if(hit)return hit
+   const response=await fetch(e.request)
+   if(response.ok)await cache.put(url.href,response.clone()).catch(()=>{})
+   return response
+ }))
+})

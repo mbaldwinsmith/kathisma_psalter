@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office tables · Review only</title>
+<link rel="stylesheet" href="../css/book.css">
+<body>
+<main>
+<p class="kicker">Proposal · Outside the reader</p>
+<h1>Office tables</h1>
+<p>These example weeks use civil days. Saturday Vespers begins the Lord’s Day. The tables omit fixed Psalms, local feasts and exceptional weeks. Consult the <a href="liturgy.md">review notes</a> before use.</p>
+<label>Pattern<select id="pattern"></select></label>
+<label>Day<select id="day"></select></label>
+<section aria-live="polite"></section>
+<p class="hint">This preview remembers your selection for each office separately. It leaves your reading cycle untouched.</p>
+</main>
+<script type="module">
+import {roman} from '../js/library.js'
+const tables=[{"title":"A common weekly pattern","days":[["Sunday",[["Matins",[2,3]]]],["Monday",[["Matins",[4,5]],["Vespers",[6]]]],["Tuesday",[["Matins",[7,8]],["Vespers",[9]]]],["Wednesday",[["Matins",[10,11]],["Vespers",[12]]]],["Thursday",[["Matins",[13,14]],["Vespers",[15]]]],["Friday",[["Matins",[19,20]],["Vespers",[18]]]],["Saturday",[["Matins",[16,17]],["Vespers",[1]]]]]},{"title":"Great Lent · Weeks 1–4 and 6","days":[["Sunday",[["Matins",[2,3]]]],["Monday",[["Matins",[4,5,6]],["Third",[7]],["Sixth",[8]],["Ninth",[9]],["Vespers",[18]]]],["Tuesday",[["Matins",[10,11,12]],["First Hour",[13]],["Third",[14]],["Sixth",[15]],["Ninth",[16]],["Vespers",[18]]]],["Wednesday",[["Matins",[19,20,1]],["First Hour",[2]],["Third",[3]],["Sixth",[4]],["Ninth",[5]],["Vespers",[18]]]],["Thursday",[["Matins",[6,7,8]],["First Hour",[9]],["Third",[10]],["Sixth",[11]],["Ninth",[12]],["Vespers",[18]]]],["Friday",[["Matins",[13,14,15]],["Third",[19]],["Sixth",[20]],["Vespers",[18]]]],["Saturday",[["Matins",[16,17]],["Vespers",[1]]]]]},{"title":"Great Lent · Week 5","days":[["Sunday",[["Matins",[2,3]]]],["Monday",[["Matins",[4,5,6]],["Third",[7]],["Sixth",[8]],["Ninth",[9]],["Vespers",[10]]]],["Tuesday",[["Matins",[11,12,13]],["First Hour",[14]],["Third",[15]],["Sixth",[16]],["Ninth",[18]],["Vespers",[19]]]],["Wednesday",[["Matins",[20,1,2]],["First Hour",[3]],["Third",[4]],["Sixth",[5]],["Ninth",[6]],["Vespers",[7]]]],["Thursday",[["Matins",[8]],["Third",[9]],["Sixth",[10]],["Ninth",[11]],["Vespers",[12]]]],["Friday",[["Matins",[13,14,15]],["Third",[19]],["Sixth",[20]],["Vespers",[18]]]],["Saturday",[["Matins",[16,17]],["Vespers",[1]]]]]}]
+const pattern=document.querySelector('#pattern')
+const day=document.querySelector('#day')
+const area=document.querySelector('section')
+tables.forEach((p,i)=>pattern.add(new Option(p.title,i)))
+tables[0].days.forEach(([d],i)=>day.add(new Option(d,i)))
+day.value=String(new Date().getDay())
+function show(){
+ const [title,offices]=tables[pattern.value].days[day.value]
+ area.replaceChildren()
+ for(const [office,readings] of offices){
+   const key=`kathisma-preview:${pattern.value}:${day.value}:${office}`
+   const heading=document.createElement('h2')
+   heading.textContent=title+' · '+office
+   area.append(heading)
+   const select=document.createElement('select')
+   select.setAttribute('aria-label',office+' reading')
+   for(const n of readings)for(const part of [1,2,3]){
+     select.add(new Option(`Kathisma ${roman(n)} · Stasis ${part}`,n+'/'+part))
+   }
+   try{
+     const value=localStorage.getItem(key)
+     if([...select.options].some(o=>o.value===value))select.value=value
+   }catch{}
+   select.onchange=()=>{try{localStorage.setItem(key,select.value)}catch{}}
+   area.append(select)
+ }
+}
+pattern.onchange=day.onchange=show
+show()
+</script>
+</body></html>

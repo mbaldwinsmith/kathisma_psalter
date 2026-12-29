@@ -5,11 +5,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fdf6ed",
-  "theme_color": "#2c1a0e",
-  "orientation": "portrait-primary",
+  "background_color": "#faf5e9",
+  "theme_color": "#802d25",
   "lang": "en",
   "icons": [
+    {
+      "src": "./icons/seal.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",

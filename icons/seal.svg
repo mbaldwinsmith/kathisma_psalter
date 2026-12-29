@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -90 180 180">
+<defs>
+<g id="leaf" fill="#bb9146">
+<path d="M0-63Q-9-72 0-82Q9-72 0-63M-3-63Q-16-63-16-73Q-6-73-3-63M3-63Q16-63 16-73Q6-73 3-63"/>
+<circle cy="-85" r="1.5"/>
+<path d="M16-61l1-6 5-4-1 7z"/>
+</g>
+<g id="arc"><use href="#leaf"/><use href="#leaf" transform="rotate(30)"/><use href="#leaf" transform="rotate(60)"/></g>
+<path id="star" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" fill="#f6d384"/>
+</defs>
+<use href="#arc"/><use href="#arc" transform="rotate(90)"/><use href="#arc" transform="rotate(180)"/><use href="#arc" transform="rotate(270)"/>
+<circle r="60" fill="#802d25" stroke="#c7a052" stroke-width="2"/>
+<circle r="55" fill="none" stroke="#e2bc71" stroke-width="1"/>
+<circle r="51" fill="none" stroke="#e2bc71" stroke-width="2" stroke-dasharray="1 5.4"/>
+<path fill="#fbdda0" d="M-7-43H7L4-37V-30H16L18-32V-22L16-24H4V-14H31L36-18V-2L31-6H4V15L22 8V17L4 23V37L8 42H-8L-4 37V26L-22 33V24L-4 18V-6H-31L-36-2V-18L-31-14H-4V-24H-16L-18-22V-32L-16-30H-4V-37Z"/>
+<use href="#star" x="-25" y="9"/><use href="#star" x="25" y="3"/>
+</svg>
