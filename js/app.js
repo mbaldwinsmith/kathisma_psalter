@@ -1,3 +1,5 @@
+import {migrateRef} from './references.js'
+import {selector,entries,officeActions,response} from './offices.js'
 import {esc,keys,psalm,match,json,roman,numbers} from './library.js'
 import {pref,save,indexOf,appearance,validate} from './preferences.js'
 import {guide} from './guide.js'
@@ -14,9 +16,9 @@ const link=(path,title,cls='')=>`<a class="${cls}" href="#/${path}">${title}</a>
 const flourish='<div class="flourish" aria-hidden="true">✦</div>'
 const seal='<img class="seal" src="./icons/seal.svg" alt="">'
 const hero=(tag,h)=>`<p class="kicker">${tag}</p><h1>${h}</h1>${flourish}`
-const refName=(n,v)=>`Psalm ${label(n)[0]} · ${label(n)[1]} · ${v==='title'?'Heading':'v. '+v.replace('-2',' (ii)')}`
+const refName=(n,v)=>`Psalm ${label(n)[0]} · ${label(n)[1]} · ${v==='title'?'Heading':'v. '+v}`
 const source=n=>'https://ebible.org/eng-Brenton/PSA'+String(n).padStart(3,'0')+'.htm'
-let staseis, active, version=0, quiet=false, wake, toastTimer, lastSearch='', hintShown=false, scrollTimer
+let staseis, active, office, version=0, quiet=false, wake, toastTimer, lastSearch='', hintShown=false, scrollTimer
 history.scrollRestoration='manual'
 appearance()
 function toast(s){
@@ -45,7 +47,7 @@ function home(){
  <strong>${name(s)}</strong><span>${place?refName(+place[0],place[1]):range(s)}</span>
  <span class="arrow" aria-hidden="true">→</span></a>
  <p class="hint">${pace()}</p>
- <div class="links">${link('psalms','Find a Psalm')}${link('guide','A guide to prayer')}</div>
+ <div class="links">${link('psalms','Find a Psalm')}${link('offices','Office tables')}${link('guide','A guide to prayer')}</div>
  <p class="hint">${link('psalm/151','Psalm 151 · Appendix')}</p></section>`
 }
 function pace(){
@@ -73,8 +75,8 @@ async function search(){
    results.innerHTML=hits.map(({p,label:[primary,other],v})=>{
      const opening=p.verses[0].t
      const sample=v?.t||p.title||opening
-     const more=!v&&p.title&&/\d/.test(lastSearch)?'<span>'+esc(opening)+'</span>':''
-     return link('psalm/'+p.lxx+(v?'/'+v.key:''),`Psalm ${primary} <small>${other}</small><span>${esc(sample.slice(0,135))}${sample.length>135?'…':''}</span>${more}`,'row')
+     const more=!v&&p.title&&/\d|miserere/i.test(lastSearch)?'<span>'+esc(opening)+'</span>':''
+     return link((v?'brenton/':'psalm/')+p.lxx+(v?'/'+v.key:''),`Psalm ${primary} <small>${other}</small><span>${esc(sample.slice(0,135))}${sample.length>135?'…':''}</span>${more}`,'row')
    }).join('')
  }
  const queue=keys.slice()
@@ -87,49 +89,46 @@ async function bookmarks(){
  const rows=await Promise.all(pref.marks.map(async ref=>{
    const [n,k]=ref.split('/'),p=await psalm(+n)
    const line=k==='title'?p.title:p.verses.find(v=>v.key===k)?.t
-   return `<div class="saved">${link('psalm/'+ref,refName(+n,k)+'<span>'+esc(line||'Open Psalm')+'</span>','row')}<button data-remove="${ref}" aria-label="Remove bookmark for ${refName(+n,k)}">Remove</button></div>`
+   return `<div class="saved">${link('brenton/'+ref,refName(+n,k)+'<span>'+esc(line||'Open Psalm')+'</span>','row')}<button data-remove="${ref}" aria-label="Remove bookmark for ${refName(+n,k)}">Remove</button></div>`
  }))
  return hero('Your saved passages','Bookmarks')+(rows.join('')||`<p class="intro">Tap a verse or its italic heading, then choose “Bookmark”. Return here to read it again.</p>${link('psalms','Find a Psalm','primary')}`)
 }
-function line(n,k,t,num){
+function line(n,k,t,num,titleLabel){
  const ref=n+'/'+k
- return `<button aria-haspopup="dialog" aria-describedby="verse-help" class="passage ${num?'verse':'superscription'}" id="p${n}-${k}" data-ref="${ref}" aria-pressed="${pref.marks.includes(ref)}">${num?`<span class="num">${num}</span>`:''}<span class="words">${esc(t)}</span></button>`
+ return `<button aria-haspopup="dialog" aria-describedby="verse-help" class="passage ${num?'verse':'superscription'}" id="p${n}-${k}" data-ref="${ref}" aria-pressed="${pref.marks.includes(ref)}">${num?`<span class="num">${num}</span>`:`<span class="title-label">Superscription · ${titleLabel}</span>`}<span class="words">${esc(t)}</span></button>`
 }
 async function block({lxx:n,fromVerse:a,toVerse:b},heading){
  const p=await psalm(n),[primary,alt]=label(n)
  const vv=p.verses.filter(v=>!a||v.n>=a&&v.n<=b)
- const caution=({7:'The wording of local verse 4 differs in meaning from the source.',51:'The first part of the superscription is missing.',53:'The first part of the superscription is missing.',59:'The first part of the superscription is missing.',71:'The opening is missing and the closing line appears in the heading.',144:'Two rows carry the label 13. Markers i and ii distinguish them.'})[n]
  return `<section class="psalm">
  <${heading}>Psalm ${primary}</${heading}>
  <p class="kicker">${alt}${a?' · vv. '+a+'–'+b:''}</p>
- ${caution?`<p class="caution">${caution} <a href="${source(n)}">Check source</a></p>`:''}
  ${a>1?'<p class="rubric">Continued from the previous Stasis</p>':''}
- ${p.title&&!(a>1)?line(n,'title',p.title):''}
+ ${p.title&&!(a>1)?line(n,'title',p.title,null,p.titleLabels.join('–')):''}
  <div class="lines ${a>1?'':'opening'}">${vv.map(v=>line(n,v.key,v.t,v.label)).join('')}</div>
  ${b&&b<176?`<p class="rubric">Psalm ${primary} continues in the next Stasis</p>`:''}
  </section>`
 }
-async function reader(s,n){
- const standalone=!s, here=s&&s.index===current()+1
+async function reader(s,n,office){
+ const standalone=!s, here=!office&&s&&s.index===current()+1
  const heading=standalone?(n===151?'Appendix':'Independent reading'):name(s)
  const parts=await Promise.all((s?.psalms||[{lxx:n}]).map(x=>block(x,s?'h2':'h1')))
  const next=s?staseis[s.index%60]:null,prev=s?staseis[(s.index+58)%60]:null
  return `<button class="skip" id="actions">Skip to reading actions</button><article><span hidden id="verse-help">Open bookmark and copy link options</span><div class="chapter">
  ${s?`<h1>${heading}</h1>`:`<p class="kicker">${heading}</p>`}
  ${flourish}
- ${s&&!here?'<p class="hint">Browsing · '+link('continue','Return to your place')+'</p>':''}
+ ${office?`<p class="hint">${link('offices',office.pattern+' · '+office.day+' · '+office.title)} · Separate from your cycle</p>`:s&&!here?'<p class="hint">Browsing · '+link('continue','Return to your place')+'</p>':''}
  </div>${parts.join(flourish)}
- ${s?.glory?`<div class="glory">${flourish}<p>${DOXOLOGY}</p>${pref.alleluia?`<p>${ALLELUIA}</p>`:''}</div>`:''}
+ ${s?.glory?`<div class="glory">${flourish}${response(s,pref)}</div>`:''}
  ${n===151?'<p class="intro">Psalm 151 belongs to the Septuagint appendix, outside the sixty Staseis.</p>':''}
  </article><section class="end" tabindex="-1" aria-label="Reading actions">
- ${here?`<button class="primary" id="complete">Complete Stasis${s.index===60?' & finish cycle':''}</button><p class="hint">Next · ${name(next)}</p>`:link('continue','Return to your place','primary')}
+ ${office?officeActions(office,pref.offices[office.id]?.step||0):` ${here?`<button class="primary" id="complete">Complete Stasis${s.index===60?' & finish cycle':''}</button><p class="hint">Next · ${name(next)}</p>`:link('continue','Return to your place','primary')}
  <div class="links">${s?`<a href="${route(prev)}">Previous Stasis</a><a href="${route(next)}">Next Stasis</a>`:((n>1?link('psalm/'+(n-1),'Previous Psalm'):'')+(n<151?link('psalm/'+(n+1),'Next Psalm'):''))}</div>
  ${s&&!here?'<button id="move">Set my place here</button>':''}
+`}
  <details class="sources"><summary>Brenton sources</summary>${(s?.psalms||[{lxx:n}]).map(x=>`<a class="row" href="${source(x.lxx)}">Psalm ${label(x.lxx)[0]} · ${label(x.lxx)[1]} ↗</a>`).join('')}</details>
- <p class="hint">Verse labels follow this copy. ${link('guide','About the text')}</p></section>`
+ <p class="hint">Verse labels follow Brenton. ${link('guide','About the text')}</p></section>`
 }
-const DOXOLOGY = 'Glory to the Father, and to the Son, and to the Holy Spirit, both now and ever, and unto the ages of ages. Amen.';
-const ALLELUIA = 'Alleluia. Alleluia. Alleluia.';
 function controls(){
  const select=(key,title,opts)=>`<label>${title}<select data-pref="${key}">${opts.map(([v,t])=>`<option value="${v}" ${pref[key]===v?'selected':''}>${t}</option>`).join('')}</select></label>`
  const check=(key,t)=>`<label>${t}<input data-pref="${key}" type="checkbox" ${pref[key]?'checked':''}></label>`
@@ -138,10 +137,12 @@ function controls(){
  `<label>Type size <output>${Math.round(pref.fontScale*100)}%</output><input data-pref="fontScale" type="range" min="0.8" max="2" step=".05" value="${pref.fontScale}"></label>`+
  select('leading','Line spacing',[[1.35,'Close'],[1.56,'Regular'],[1.85,'Open']])+
  select('width','Column width',[[25,'Narrow'],[32,'Regular'],[39,'Wide']])+
- check('showNumbers','Verse numbers')+check('alleluia','Alleluia after doxology')
+ check('showNumbers','Verse numbers')+check('fullResponse','Fuller home responses')+
+ `<div id="short-option" ${pref.fullResponse?'hidden':''}>${check('alleluia','Alleluia in short form')}</div>`
 }
 function settings(){
  return hero('Personal preferences','Settings')+controls()+`<h2>Rule of prayer</h2>
+ <p>${link('offices','Weekly and Lenten office tables')}</p>
  <label>Daily pace<select id="pace">
  ${[[0,'Continuous'],[1,'One Stasis · 60 days'],[3,'Three Staseis · 20 days'],[-1,'Custom']].map(([n,t])=>`<option value="${n}" ${(n<0?![0,1,3].includes(pref.goal):pref.goal===n)?'selected':''}>${t}</option>`).join('')}</select></label>
  <label id="custom" ${[0,1,3].includes(pref.goal)?'hidden':''}>Staseis per day<input type="number" min="1" max="60" value="${pref.goal||2}"></label>
@@ -155,15 +156,21 @@ async function restore(file){
  try{
    if(file.size>2e6)throw Error()
    const backup=JSON.parse(await file.text())
-   if(!Object.keys(pref).every(key=>Object.hasOwn(backup,key)))throw Error()
+   if(backup.version!==1&&!Object.keys(pref).every(key=>Object.hasOwn(backup,key)))throw Error()
    const data=validate(backup)
-   for(const ref of [...data.marks,data.place].filter(Boolean)){
+   for(const ref of [...data.marks,data.place,...Object.values(data.offices).map(pos=>pos.place)].filter(Boolean)){
      const [n,k]=ref.split('/'),p=await psalm(+n)
      if(!(k==='title'?p.title:p.verses.some(v=>v.key===k)))throw Error()
    }
-   if(data.place){
-     const [n,k]=data.place.split('/')
-     if(!staseis[indexOf(data.current)].psalms.some(x=>x.lxx===+n&&(!x.fromVerse||(+k>=x.fromVerse&&+k<=x.toVerse))))throw Error()
+   function checkPosition(index,ref){
+     if(!ref)return
+     const [n,k]=ref.split('/')
+     if(!staseis[index].psalms.some(x=>x.lxx===+n&&(!x.fromVerse||
+        (k==='title'?x.fromVerse===1:+k>=x.fromVerse&&+k<=x.toVerse))))throw Error()
+   }
+   checkPosition(indexOf(data.current),data.place)
+   for(const [id,pos] of Object.entries(data.offices)){
+     checkPosition(entries.get(id).steps[pos.step],pos.place)
    }
    if(confirm('Replace your place, bookmarks and settings with this backup?')){
      save(data,true);appearance();render();toast('Backup restored')
@@ -200,6 +207,7 @@ document.addEventListener('input',e=>{
  if(!key)return
  const value=el.type==='checkbox'?el.checked:typeof pref[key]==='number'?+el.value:el.value
  save({[key]:value});appearance()
+ if(key==='fullResponse')$('#short-option').hidden=value
  if(key==='fontScale')$('output').textContent=Math.round(value*100)+'%'
 })
 function mark(el){
@@ -211,7 +219,7 @@ function mark(el){
    dialog.close();toast(marked?'Bookmark removed':'Bookmark saved')
  }
  $('#copy').onclick=async()=>{
-   const url=new URL('#/psalm/'+ref,location.href).href
+   const url=new URL('#/brenton/'+ref,location.href).href
    try{await navigator.clipboard.writeText(url);dialog.close();toast('Link copied')}
    catch{prompt('Copy this passage link',url)}
  }
@@ -227,7 +235,7 @@ function tools(){
  const id=visible()?.id
  const before=JSON.stringify(pref)
  modal('Reading tools',controls()+
- `<p>Tap any verse or italic heading to bookmark it or copy a link. Verse labels follow this copy.</p>
+ `<p>Tap any verse or italic heading to bookmark it or copy a link. Verse labels follow Brenton.</p>
  ${'wakeLock' in navigator?`<button id="wake">${wake?'Allow screen sleep':'Keep screen awake'}</button>`:''}
  ${document.fullscreenEnabled?`<button id="full">${document.fullscreenElement?'Exit fullscreen':'Fullscreen'}</button>`:''}
  <div class="links">${link('psalms','Find a Psalm')}${link('settings','All settings')}${link('guide','About the text')}</div>`)
@@ -265,10 +273,18 @@ function visible(){
  const rows=[...document.querySelectorAll('.passage')]
  return rows.find(x=>x.getBoundingClientRect().bottom>Math.max(top,0)+16)||rows.at(-1)
 }
+function saveOffice(step,place=null){
+ save({offices:{...pref.offices,[office.id]:{step,place}}})
+}
 function remember(){
- if(!active||active!==present()||dialog.open)return
+ if(!active||(!office&&active!==present())||dialog.open)return
  const el=visible()
  const ref=scrollY<5?null:el?.dataset.ref
+ if(office){
+   const pos=pref.offices[office.id]
+   if(ref!==undefined&&ref!==pos?.place)saveOffice(pos?.step||0,ref)
+   return
+ }
  if(ref!==undefined&&pref.place!==ref)save({place:ref})
 }
 addEventListener('scroll',()=>{
@@ -287,6 +303,18 @@ function bindReader(s){
  }
  $('#quiet').onclick=e=>{e.stopPropagation();setQuiet(true)}
  $('#tools').onclick=tools
+ if(office){
+   $('#office-step').onchange=e=>{saveOffice(+e.target.value);render()}
+   $('#office-next').onclick=()=>{
+     const next=(pref.offices[office.id]?.step||0)+1
+     active=null
+     if(next>=office.steps.length){
+       saveOffice(0)
+       location.hash='#/offices'
+       toast('Office reading complete')
+     }else{saveOffice(next);render()}
+   }
+ }
  if($('#move'))$('#move').onclick=()=>{
    if(confirm('Replace your saved reading place with the beginning of this Stasis?')){
      active=null;save({current:{kathisma:s.kathisma,stasis:s.stasis},place:null});render()
@@ -327,10 +355,16 @@ async function render(anchor){
      return render()
    }
    if(page==='psalm151'){history.replaceState(null,'','#/psalm/151');return render()}
-   const s=page==='read'?staseis.find(x=>x.kathisma===+a&&x.stasis===+b):null
-   const n=page==='psalm'&&keys.includes(+a)?+a:null
+   if(page==='psalm'&&b&&keys.includes(+a)&&/^(title|[1-9]\d{0,2}(?:-2)?)$/.test(b)){
+     history.replaceState(null,'','#/brenton/'+migrateRef(a+'/'+b))
+     return render()
+   }
+   const entry=page==='office'?entries.get(a):null
+   const s=entry?staseis[entry.steps[pref.offices[a]?.step||0]]:page==='read'?staseis.find(x=>x.kathisma===+a&&x.stasis===+b):null
+   const n=['psalm','brenton'].includes(page)&&keys.includes(+a)?+a:null
    let html
-   if(s||n)html=await reader(s,n)
+   if(s||n)html=await reader(s,n,entry)
+   else if(page==='offices')html=hero('Weekly and Lenten readings','Office tables')+selector(pref)
    else if(!page)html=home()
    else if(page==='settings')html=settings()
    else if(page==='guide')html=guide
@@ -343,6 +377,7 @@ async function render(anchor){
    else html=hero('Unknown page','Reading unavailable')+link('','Return home','primary')
    if(ticket!==version)return
    if(!s&&!n&&wake)toggleWake(false)
+   office=entry
    nav(s||n)
    main.className=s||n?'reader':''
    main.innerHTML=html
@@ -350,12 +385,19 @@ async function render(anchor){
    scrollTo(0,0)
    main.focus({preventScroll:true})
    if(page==='settings')bindSettings()
+   if(page==='offices'){
+     const update=e=>{
+       save({calendar:[+$('#pattern').value,+$('#day').value]})
+       render().then(()=>$('#'+e.target.id)?.focus({preventScroll:true}))
+     }
+     $('#pattern').onchange=$('#day').onchange=update
+   }
    if(page==='psalms')await search()
    if(s||n){
      bindReader(s)
      await document.fonts.ready
      if(ticket!==version)return
-     const ref=s===present()?pref.place:null
+     const ref=entry?pref.offices[a]?.place:s===present()?pref.place:null
      const id=anchor||(n&&b?'p'+n+'-'+b:ref?'p'+ref.replace('/','-'):null)
      if(id)goTo(id)
      active=s

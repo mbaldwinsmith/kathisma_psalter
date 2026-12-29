@@ -1,8 +1,8 @@
 # The Contemplative Edition · Liturgical review
 
-29 December 2026 · For Mark’s decision · Proposals only
+29 December 2026 · Approved for the review branch
 
-**Recommendation** — Keep the existing divisions and short responses. Offer the fuller home prayers and the office tables separately, only after approval. Neither should become a condition for completing a reading.
+The reader keeps the short form as the default. Readers can enable the fuller responses, follow a link to the home guide for opening and closing prayers, or select one of the three schedules below. Select the pattern, civil day and office manually. Each has its own reading position. The tables are a guide for private prayer.
 
 ## What the present Psalter gets right
 
@@ -23,7 +23,7 @@ For a **fuller home form**, consider the following order drawn from [St John the
 
 The important distinction is between repeating one word three times and repeating the whole response three times. The reader vigil assigns parts to different voices and continues into the service. Those instructions should stay out of a solitary reading.
 
-**Choice** — Retain short form only, or authorise an optional fuller home form alongside it.
+**Implemented** · Settings → Fuller home responses.
 
 ## Decision B · Opening and closing prayers
 
@@ -31,11 +31,11 @@ The same home guide begins with the Trisagion prayers, introductory troparia and
 
 **Recommendation** — Offer a quiet link to the guide first. If a complete text is wanted, choose an edition and confirm permission, seasonal usage and the wording of the dismissal before importing it. Show opening prayers once per session and closing prayers only when the reader chooses to finish. Do not make a posture, repetition count or additional prayer compulsory.
 
-**Choice** — Keep these prayers outside the app, link the guide, or commission a separately sourced text for review.
+**Implemented** · A guide to prayer links to St John’s for opening and closing prayers.
 
 ## Decision C · Office schedules
 
-These are proposed manually selected reference tables for private use. Numbers indicate **Kathismata**, not Psalms. Days are civil days, so Saturday evening Vespers begins the Lord’s Day. A dash means no scheduled Kathisma at that office. Fixed Psalms of the services still have their own place.
+These are manually selected reference tables for private use. Numbers indicate **Kathismata**, not Psalms. Days are civil days, so Saturday evening Vespers begins the Lord’s Day. A dash means no scheduled Kathisma at that office. Fixed Psalms of the services still have their own place.
 
 ### A common weekly pattern
 
@@ -81,4 +81,4 @@ The two Lenten tables follow St Jonah’s order. The evening entries also match 
 
 The Lenten tables include repeated readings. For instance, the first table assigns Kathisma XVIII on five evenings and XVII only once. Avoid a progress claim that two complete sequential cycles have been finished from these office entries alone.
 
-**Choice** — Approve the common weekly pattern and the two Lenten tables as optional, manually selected guides, or leave them in this review. A future implementation should keep a separate place for each office and never displace the reader’s personal cycle.
+**Implemented** · Home → Office tables. Finishing an office returns to its table and resets only that service’s position.

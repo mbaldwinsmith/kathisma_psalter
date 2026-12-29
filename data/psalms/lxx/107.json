@@ -1,57 +1,60 @@
 {
   "lxx": 107,
   "title": "Song of a Psalm by David.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "2",
       "t": "O God, my heart is ready, my heart is ready; I will sing and sing psalms with my glory."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "Awake, psaltery and harp; I will awake early."
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "I will give thanks to thee, O Lord, among the people; I will sing praise to thee among the Gentiles."
     },
     {
-      "n": 4,
+      "n": "5",
       "t": "For thy mercy is great above the heavens, and thy truth reaches to the clouds."
     },
     {
-      "n": 5,
+      "n": "6",
       "t": "Be thou exalted, O God, above the heavens; and thy glory above all the earth."
     },
     {
-      "n": 6,
+      "n": "7",
       "t": "That thy beloved ones may be delivered, save with thy right hand, and hear me. God has spoken in his sanctuary;"
     },
     {
-      "n": 7,
+      "n": "8",
       "t": "I will be exalted, and will divide Sicima, and will measure out the valley of tents."
     },
     {
-      "n": 8,
+      "n": "9",
       "t": "Galaad is mine; and Manasses is mine; and Ephraim is the help of mine head; Judas is my king;"
     },
     {
-      "n": 9,
+      "n": "10",
       "t": "Moab is the caldron of my hope; over Idumea will I cast my sandal; the Philistines are made subject to me."
     },
     {
-      "n": 10,
+      "n": "11",
       "t": "Who will bring me into the fortified city? or who will guide me to Idumea?"
     },
     {
-      "n": 11,
+      "n": "12",
       "t": "Wilt not thou, O God, who hast rejected us? and wilt not thou, O God, go forth with our hosts?"
     },
     {
-      "n": 12,
+      "n": "13",
       "t": "Give us help from tribulation: for vain is the help of man."
     },
     {
-      "n": 13,
+      "n": "14",
       "t": "Through God we shall do valiantly; and he will bring to nought our enemies."
     }
   ]

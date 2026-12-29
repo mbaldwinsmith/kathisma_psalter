@@ -1,213 +1,216 @@
 {
   "lxx": 88,
   "title": "A Psalm of instruction for Ætham the Israelite.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "2",
       "t": "I will sing of thy mercies, O Lord, for ever: I will declare thy truth with my mouth to all generations."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "For thou hast said, Mercy shall be built up for ever: thy truth shall be established in the heavens."
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "I made a covenant with my chosen ones, I sware unto David my servant."
     },
     {
-      "n": 4,
+      "n": "5",
       "t": "I will establish thy seed for ever, and build up thy throne to all generations. Pause."
     },
     {
-      "n": 5,
+      "n": "6",
       "t": "The heavens shall declare thy wonders, O Lord; and thy truth in the assembly of the saints."
     },
     {
-      "n": 6,
+      "n": "7",
       "t": "For who in the heavens shall be compared to the Lord? and who shall be likened to the Lord among the sons of God?"
     },
     {
-      "n": 7,
+      "n": "8",
       "t": "God is glorified in the council of the saints; great and terrible toward all that are round about him."
     },
     {
-      "n": 8,
+      "n": "9",
       "t": "O Lord God of hosts, who is like to thee? thou art mighty, O Lord, and thy truth is round about thee."
     },
     {
-      "n": 9,
+      "n": "10",
       "t": "Thou rulest the power of the sea; and thou calmest the tumult of its waves."
     },
     {
-      "n": 10,
+      "n": "11",
       "t": "Thou hast brought down the proud as one that is slain; and with the arm of thy power thou hast scattered thine enemies."
     },
     {
-      "n": 11,
+      "n": "12",
       "t": "The heavens are thine, and the earth is thine: thou hast founded the world, and the fulness of it."
     },
     {
-      "n": 12,
+      "n": "13",
       "t": "Thou hast created the north and the west: Thabor and Hermon shall rejoice in thy name."
     },
     {
-      "n": 13,
+      "n": "14",
       "t": "Thine is the mighty arm: let thy hand be strengthened, let thy right hand be exalted."
     },
     {
-      "n": 14,
+      "n": "15",
       "t": "Justice and judgment are the establishment of thy throne: mercy and truth shall go before thy face."
     },
     {
-      "n": 15,
+      "n": "16",
       "t": "Blessed is the people that knows the joyful sound: they shall walk, O Lord, in the light of thy countenance."
     },
     {
-      "n": 16,
+      "n": "17",
       "t": "And in thy name shall they rejoice all the day: and in thy righteousness shall they be exalted."
     },
     {
-      "n": 17,
+      "n": "18",
       "t": "For thou art the boast of their strength; and in thy good pleasure shall our horn be exalted,"
     },
     {
-      "n": 18,
+      "n": "19",
       "t": "for our help is of the Lord; and of the Holy One of Israel, our king."
     },
     {
-      "n": 19,
+      "n": "20",
       "t": "Then thou spokest in vision to thy children, and saidst, I have laid help on a mighty one; I have exalted one chosen out of my people."
     },
     {
-      "n": 20,
+      "n": "21",
       "t": "I have found David my servant; I have anointed him by my holy mercy."
     },
     {
-      "n": 21,
+      "n": "22",
       "t": "For my hand shall support him; and mine arm shall strengthen him."
     },
     {
-      "n": 22,
+      "n": "23",
       "t": "The enemy shall have no advantage against him; and the son of transgression shall not hurt him again."
     },
     {
-      "n": 23,
+      "n": "24",
       "t": "And I will hew down his foes before him, and put to flight those that hate him."
     },
     {
-      "n": 24,
+      "n": "25",
       "t": "But my truth and my mercy shall be with him; and in my name shall his horn be exalted."
     },
     {
-      "n": 25,
+      "n": "26",
       "t": "And I will set his hand in the sea, and his right hand in the rivers."
     },
     {
-      "n": 26,
+      "n": "27",
       "t": "He shall call upon me, saying, Thou art my Father, my God, and the helper of my salvation."
     },
     {
-      "n": 27,
+      "n": "28",
       "t": "And I will make him my first-born, higher than the kings of the earth."
     },
     {
-      "n": 28,
+      "n": "29",
       "t": "I will keep my mercy for him for ever, and my covenant shall be firm with him."
     },
     {
-      "n": 29,
+      "n": "30",
       "t": "And I will establish his seed for ever and ever, and his throne as the days of heaven."
     },
     {
-      "n": 30,
+      "n": "31",
       "t": "If his children should forsake my law, and walk not in my judgments;"
     },
     {
-      "n": 31,
+      "n": "32",
       "t": "if they should profane my ordinances, and not keep my commandments;"
     },
     {
-      "n": 32,
+      "n": "33",
       "t": "I will visit their transgressions with a rod, and their sins with scourges."
     },
     {
-      "n": 33,
+      "n": "34",
       "t": "But my mercy I will not utterly remove from him, nor wrong my truth."
     },
     {
-      "n": 34,
+      "n": "35",
       "t": "Neither will I by any means profane my covenant; and I will not make void the things that proceed out of my lips."
     },
     {
-      "n": 35,
+      "n": "36",
       "t": "Once have I sworn by my holiness, that I will not lie to David."
     },
     {
-      "n": 36,
+      "n": "37",
       "t": "His seed shall endure for ever, and his throne as the sun before me;"
     },
     {
-      "n": 37,
+      "n": "38",
       "t": "and as the moon that is established for ever, and as the faithful witness in heaven. Pause."
     },
     {
-      "n": 38,
+      "n": "39",
       "t": "But thou hast cast off and set at nought, thou hast rejected thine anointed."
     },
     {
-      "n": 39,
+      "n": "40",
       "t": "Thou hast overthrown the covenant of thy servant; thou hast profaned his sanctuary, casting it to the ground."
     },
     {
-      "n": 40,
+      "n": "41",
       "t": "Thou hast broken down all his hedges; thou hast made his strong holds a terror."
     },
     {
-      "n": 41,
+      "n": "42",
       "t": "All that go by the way have spoiled him: he is become a reproach to his neighbours."
     },
     {
-      "n": 42,
+      "n": "43",
       "t": "Thou hast exalted the right hand of his enemies; thou hast made all his enemies to rejoice."
     },
     {
-      "n": 43,
+      "n": "44",
       "t": "Thou hast turned back the help of his sword, and hast not helped him in the battle."
     },
     {
-      "n": 44,
+      "n": "45",
       "t": "Thou hast deprived him of glory: thou hast broken down his throne to the ground."
     },
     {
-      "n": 45,
+      "n": "46",
       "t": "Thou hast shortened the days of his throne: thou hast poured shame upon him. Pause."
     },
     {
-      "n": 46,
+      "n": "47",
       "t": "How long, O Lord, wilt thou turn away, for ever? shall thine anger flame out as fire?"
     },
     {
-      "n": 47,
+      "n": "48",
       "t": "Remember what my being is: for hast thou created all the sons of men in vain?"
     },
     {
-      "n": 48,
+      "n": "49",
       "t": "What man is there who shall live, and not see death? shall any one deliver his soul from the hand of Hades? Pause."
     },
     {
-      "n": 49,
+      "n": "50",
       "t": "Where are thine ancient mercies, O Lord, which thou swarest to David in thy truth?"
     },
     {
-      "n": 50,
+      "n": "51",
       "t": "Remember, O Lord, the reproach of thy servants, which I have borne in my bosom, even the reproach of many nations;"
     },
     {
-      "n": 51,
+      "n": "52",
       "t": "wherewith thine enemies have reviled, O Lord: wherewith they have reviled the recompence of thine anointed."
     },
     {
-      "n": 52,
+      "n": "53",
       "t": "Blessed be the Lord for ever. So be it, so be it."
     }
   ]

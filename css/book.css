@@ -118,3 +118,9 @@ nav a,nav button{min-width:44px}
 label,label>*{min-width:0;word-break:break-word;overflow-wrap:anywhere}
 @media(max-width:375px){select{width:100%}label{flex-direction:column;align-items:flex-start}input[type=range]{width:100%}}
 @media(max-width:375px){select{font-size:1rem}}
+.title-label{display:block;color:var(--red);font: .85em/1.4 Book,serif;font-variant-numeric:lining-nums}
+.unnumbered .title-label{display:none}
+#p71-20 .words{font-style:italic}
+#office-step{font-size:1rem}
+.glory p{text-wrap:balance}.title-label{font-size:.72em;color:var(--dim)}
+@media(max-width:560px){#pattern,#day,#office-step{width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}}

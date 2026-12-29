@@ -32,17 +32,6 @@ def exercise(browser, base, w, h, theme, captures):
     p.on("pageerror", lambda err: errors.append(str(err)))
     p.set_default_timeout(15000)
     Handler.block = False
-    p.goto(base+"review/offices.html")
-    p.wait_for_selector("#pattern option",state="attached")
-    p.select_option("#pattern","1")
-    p.select_option("#day","1")
-    assert p.locator("section select").count() == 5
-    p.select_option("section select >> nth=0","5/3")
-    p.reload()
-    p.select_option("#pattern","1")
-    p.select_option("#day","1")
-    assert p.locator("section select").first.input_value() == "5/3"
-    assert not p.evaluate("localStorage.getItem('psalter:state')")
     p.goto(base)
     p.wait_for_selector(".card")
     p.wait_for_function("document.querySelector('#offline').textContent.includes('151 Psalms') && document.querySelector('#retry').hidden")
@@ -69,25 +58,27 @@ def exercise(browser, base, w, h, theme, captures):
     p.keyboard.press("Enter")
     p.wait_for_selector(".end:focus")
     p.click("#complete")
-    p.wait_for_selector("#p4-1")
+    p.wait_for_selector("#p4-2")
     p.eval_on_selector("#p5-2", "el=>scrollBy(0,el.getBoundingClientRect().top-document.querySelector('header').offsetHeight-3)")
     p.wait_for_function("JSON.parse(localStorage['psalter:state']).place === '5/2'")
     p.reload()
     p.wait_for_selector("#p5-2.target")
     p.goto(base+"#/psalm/144/13-2")
-    p.wait_for_selector("#p144-13-2.target")
-    p.click("#p144-13-2")
+    p.wait_for_selector("#p144-14.target")
+    p.click("#p144-14")
     p.click("#mark")
     p.goto(base+"#/marks")
     p.wait_for_selector(".saved")
     p.click(".saved a")
-    p.wait_for_selector("#p144-13-2.target")
+    p.wait_for_selector("#p144-14.target")
     p.goto(base+"#/psalms")
     p.wait_for_selector("#results a")
     assert p.locator("#results a").count() == 151
     for q, n in [("MT 51", 50), ("Miserere", 50), ("LXX 151", 151), ("MT 116", 114)]:
         p.fill("#query", q)
         assert p.locator("#results a").first.get_attribute("href") == f"#/psalm/{n}"
+    p.fill("#query","Miserere")
+    assert "Have mercy" in p.locator("#results a").first.inner_text()
     p.fill("#query", "have mercy")
     capture("search")
     p.goto(base+"#/settings")
@@ -100,13 +91,39 @@ def exercise(browser, base, w, h, theme, captures):
         path = Path(tmp) / "backup.json"
         download.value.save_as(path)
         backup = json.loads(path.read_text())
-        assert backup["place"] == "5/2" and backup["marks"] == ["144/13-2"]
+        assert backup["place"] == "5/2" and backup["marks"] == ["144/14"]
         p.on("dialog", lambda dlg: dlg.accept())
         p.click("#reset")
         p.wait_for_selector(".card")
         p.goto(base+"#/settings")
         p.set_input_files("#file", path)
         p.wait_for_function("JSON.parse(localStorage['psalter:state']).place === '5/2'")
+    p.check("[data-pref=fullResponse]")
+    p.goto(base+"#/offices")
+    p.select_option("#pattern","1")
+    p.select_option("#day","1")
+    assert p.locator("section .row").count()==5
+    p.wait_for_selector("#notice",state="hidden")
+    capture("offices")
+    if w < 600:
+        p.evaluate("document.documentElement.style.fontSize='200%'")
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        p.evaluate("document.documentElement.style.fontSize=''")
+    p.locator("section .row").first.click()
+    p.wait_for_selector("#office-next")
+    assert p.locator(".glory p").count()==6
+    p.click("#office-next")
+    p.wait_for_function("document.querySelector('#office-step').value === '1'")
+    p.reload()
+    p.wait_for_selector("#office-step")
+    assert p.input_value("#office-step")=="1"
+    p.select_option("#office-step","2")
+    p.wait_for_function("document.querySelector('.glory').innerText.includes('our Hope')")
+    assert p.evaluate("JSON.parse(localStorage['psalter:state']).place")=="5/2"
+    p.goto(base+"#/psalm/71")
+    p.wait_for_selector("#p71-20")
+    assert "king" in p.inner_text("#p71-1") and "ended" in p.inner_text("#p71-20")
+    capture("psalm71")
     p.goto(base+"#/read/17/2")
     p.wait_for_selector("#p118-73")
     assert p.locator(".verse").count() == 59
@@ -117,6 +134,15 @@ def exercise(browser, base, w, h, theme, captures):
     p.click("#complete")
     p.wait_for_selector(".home")
     assert p.evaluate("JSON.parse(localStorage['psalter:state']).cycle") == 2
+    # Old backups and direct links must resolve to the same passages.
+    legacy = dict(version=1,current={"kathisma":17,"stasis":1},cycle=5,
+                  marks=["144/13","144/13-2","22/title","71/title","115/4"],place="118/title")
+    p.goto(base+"#/settings")
+    p.set_input_files("#file",dict(name="old.json",mimeType="application/json",buffer=json.dumps(legacy).encode()))
+    p.wait_for_function("JSON.parse(localStorage['psalter:state']).cycle === 5")
+    assert p.evaluate("JSON.parse(localStorage['psalter:state']).marks") == ["144/13a","144/14","22/1","71/20","115/4a"]
+    p.goto(base+"#/continue")
+    p.wait_for_selector("#p118-title.target")
     assert not errors, errors
     print(w, theme, "offline, search, quiet, progress, backup, bookmarks and cycle passed")
     p.context.close()

@@ -1,13 +1,20 @@
 {
   "lxx": 132,
-  "title": "A Song of Degrees. See now! what is so good, or what so pleasant, as for brethren to dwell together?",
+  "title": "A Song of Degrees.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "See now! what is so good, or what so pleasant, as for brethren to dwell together?"
+    },
+    {
+      "n": "2",
       "t": "It is as ointment on the head, that ran down to the beard, even the beard of Aaron; that ran down to the fringe of his clothing."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "As the dew of Aermon, that comes down on the mountains of Sion: for there the Lord commanded the blessing, even life for ever."
     }
   ]

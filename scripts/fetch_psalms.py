@@ -2,7 +2,8 @@
 """
 fetch_psalms.py
 Fetches Brenton Septuagint Psalm pages from ebible.org and writes
-../data/psalms/lxx/NNN.json for each psalm.
+../staging/legacy/NNN.json for comparison only. This historic parser
+renumbers verses and drops some text. Never publish its output.
 
 Requires only the Python standard library. Run from the repo root:
   python3 scripts/fetch_psalms.py
@@ -21,7 +22,7 @@ Exception: psalms without a <div class='d'> use V1 as verse 1 with no renumberin
 import json, os, re, sys, time, urllib.request
 from html.parser import HTMLParser
 
-OUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'data', 'psalms', 'lxx')
+OUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'staging', 'legacy')
 BASE_URL = 'https://ebible.org/eng-Brenton/PSA{:03d}.htm'
 PSALM_COUNT = 151
 

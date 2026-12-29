@@ -1,13 +1,20 @@
 {
   "lxx": 130,
-  "title": "A Song of Degrees. O Lord, my heart is not exalted, neither have mine eyes been haughtily raised: neither have I exercised myself in great matters, nor in things too wonderful for me.",
+  "title": "A Song of Degrees.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "O Lord, my heart is not exalted, neither have mine eyes been haughtily raised: neither have I exercised myself in great matters, nor in things too wonderful for me."
+    },
+    {
+      "n": "2",
       "t": "I shall have sinned if I have not been humble, but have exalted my soul: according to the relation of a weaned child to his mother, so wilt thou recompense my soul."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "Let Israel hope in the Lord, from henceforth and for ever."
     }
   ]

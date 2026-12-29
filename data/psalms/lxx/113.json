@@ -1,105 +1,112 @@
 {
   "lxx": 113,
-  "title": "Alleluia. At the going forth of Israel from Egypt, of the house of Jacob from a barbarous people,",
+  "title": "Alleluia.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "At the going forth of Israel from Egypt, of the house of Jacob from a barbarous people,"
+    },
+    {
+      "n": "2",
       "t": "Judea became his sanctuary, and Israel his dominion."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "The sea saw and fled: Jordan was turned back."
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "The mountains skipped like rams, and the hills like lambs."
     },
     {
-      "n": 4,
+      "n": "5",
       "t": "What ailed thee, O sea, that thou fleddest? and thou Jordan, that thou wast turned back?"
     },
     {
-      "n": 5,
+      "n": "6",
       "t": "Ye mountains, that ye skipped like rams, and ye hills, like lambs?"
     },
     {
-      "n": 6,
+      "n": "7",
       "t": "The earth trembled at the presence of the Lord, at the presence of the God of Jacob;"
     },
     {
-      "n": 7,
+      "n": "8",
       "t": "who turned the rock into pools of water, and the flint into fountains of water."
     },
     {
-      "n": 8,
+      "n": "9",
       "t": "Not to us, O Lord, not to us, but to thy name give glory, because of thy mercy and thy truth;"
     },
     {
-      "n": 9,
+      "n": "10",
       "t": "lest at any time the nations should say, Where is their God?"
     },
     {
-      "n": 10,
+      "n": "11",
       "t": "But our God has done in heaven and on earth, whatsoever he has pleased."
     },
     {
-      "n": 11,
+      "n": "12",
       "t": "The idols of the nations are silver and gold, the works of men's hands."
     },
     {
-      "n": 12,
+      "n": "13",
       "t": "They have a mouth, but they cannot speak; they have eyes, but they cannot see:"
     },
     {
-      "n": 13,
+      "n": "14",
       "t": "they have ears, but they cannot hear; they have noses, but they cannot smell;"
     },
     {
-      "n": 14,
+      "n": "15",
       "t": "they have hands, but they cannot handle; they have feet, but they cannot walk: they cannot speak through their throat."
     },
     {
-      "n": 15,
+      "n": "16",
       "t": "Let those that make them become like to them, and all who trust in them."
     },
     {
-      "n": 16,
+      "n": "17",
       "t": "The house of Israel trusts in the Lord: he is their helper and defender."
     },
     {
-      "n": 17,
+      "n": "18",
       "t": "The house of Aaron trusts in the Lord: he is their helper and defender."
     },
     {
-      "n": 18,
+      "n": "19",
       "t": "They that fear the Lord trust in the Lord: he is their helper and defender."
     },
     {
-      "n": 19,
+      "n": "20",
       "t": "The Lord has remembered us, and blessed us: he has blessed the house of Israel, he has blessed the house of Aaron."
     },
     {
-      "n": 20,
+      "n": "21",
       "t": "He has blessed them that fear the Lord, both small and great."
     },
     {
-      "n": 21,
+      "n": "22",
       "t": "The Lord add blessings to you and to your children."
     },
     {
-      "n": 22,
+      "n": "23",
       "t": "Blessed are ye of the Lord, who made the heaven and the earth."
     },
     {
-      "n": 23,
+      "n": "24",
       "t": "The heaven of heavens belongs to the Lord: but he has given the earth to the sons of men."
     },
     {
-      "n": 24,
+      "n": "25",
       "t": "The dead shall not praise thee, O Lord, nor any that go down to Hades."
     },
     {
-      "n": 25,
+      "n": "26",
       "t": "But we, the living, will bless the Lord, from henceforth and for ever."
     }
   ]

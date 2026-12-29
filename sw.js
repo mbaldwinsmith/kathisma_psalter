@@ -1,10 +1,10 @@
 const root = new URL('./',self.location.href).href
 const prefix = 'kathisma:'+root+':'
-const cacheName=prefix+'edition-2'
+const cacheName=prefix+'edition-3'
 const paths=['./','index.html','manifest.webmanifest','css/book.css','icons/seal.svg',
  ...['192','512','maskable-512'].map(x=>'icons/icon-'+x+'.png'),
  ...['Regular','Italic','SemiBold'].map(x=>'fonts/EBGaramond-'+x+'.woff2'),
- ...['app','preferences','library','numbering','offline','guide'].map(x=>'js/'+x+'.js'),
+ ...['app','preferences','library','numbering','offline','guide','references','offices'].map(x=>'js/'+x+'.js'),
  'data/structure.json',...Array.from({length:151},(_,i)=>'data/psalms/lxx/'+String(i+1).padStart(3,'0')+'.json')]
 const urls=paths.map(path=>new URL(path,root).href)
 async function fill(check=false){

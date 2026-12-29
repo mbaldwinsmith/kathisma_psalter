@@ -22,18 +22,8 @@ for (let n = 1; n <= 151; n++) {
 }
 console.log('Psalm mappings pass in both directions, including joins, splits and the appendix.');
 
-// Regression snapshot of the existing edition. Counts refer to JSON rows, not source verses.
-// Updating the snapshot requires review of import discrepancies and bookmark migration.
-const sizes = [0,
-  6,12,8,8,12,10,17,9,38,6, 8,5,6,4,10,14,50,14,9,13,
-  31,5,9,21,11,13,8,10,12,24, 10,21,22,27,12,39,22,13,17,13,
-  11,4,26,17,11,9,14,20,22,19, 9,6,7,23,13,11,11,17,12,8,
-  12,11,10,13,19,7,35,36,5,23, 18,27,22,10,12,20,71,12,19,16,
-  7,18,12,13,16,6,18,52,16,15, 15,4,22,10,12,11,8,8,4,7,
-  28,21,34,44,47,42,13,30,6,9, 9,8,25,8,9,1,28,176,6,7,
-  8,3,7,4,5,4,5,7,7,2, 17,2,2,20,25,8,7,23,13,9,
-  7,11,14,21,9,10,8,13,8,5, 6
-];
+// Expected source verses, excluding numbered superscriptions.
+const sizes = [0, 6, 12, 8, 8, 12, 10, 17, 9, 38, 7, 8, 5, 7, 5, 11, 15, 50, 14, 9, 13, 31, 6, 10, 22, 12, 14, 9, 11, 12, 24, 11, 22, 22, 28, 12, 40, 22, 13, 17, 13, 11, 5, 26, 17, 11, 9, 14, 20, 23, 19, 9, 6, 7, 23, 13, 11, 11, 17, 12, 8, 12, 11, 10, 13, 20, 7, 35, 36, 5, 24, 20, 28, 23, 10, 12, 20, 72, 13, 19, 16, 8, 18, 12, 13, 17, 7, 18, 52, 17, 16, 15, 5, 23, 11, 13, 12, 9, 9, 5, 8, 28, 22, 35, 45, 48, 43, 13, 31, 7, 10, 10, 9, 26, 9, 10, 2, 29, 176, 7, 8, 9, 4, 8, 5, 6, 5, 6, 8, 8, 3, 18, 3, 3, 21, 26, 9, 8, 24, 13, 10, 7, 12, 15, 22, 10, 11, 9, 14, 9, 6, 7];
 const rows = [null];
 const cycle = [];
 for (let n = 1; n <= 151; n++) {
@@ -41,13 +31,14 @@ for (let n = 1; n <= 151; n++) {
   assert.equal(psalm.lxx, n);
   assert.equal(psalm.verses.length, sizes[n], 'Row count for LXX ' + n);
   rows[n] = psalm.verses.map((v, i) => {
-    const shifted = [51, 53, 59].includes(n);
-    const repeated = n === 144 && i >= 13;
-    assert.equal(v.n, i + 1 + Number(shifted) - Number(repeated), 'Label at LXX ' + n + ' row ' + (i+1));
+    const first = [1,2].includes(n)||psalm.titleLabels.length===0 ? 1 :
+        [50,51,53,59].includes(n)?3 : psalm.verses[0].n==='1'?1:2;
+    const wanted=n===115&&i===4?'4a':n===144&&i===13?'13a':String(first+i-Number(n===144&&i>13));
+    assert.equal(v.n, wanted, 'Label at LXX ' + n + ' row ' + (i+1));
     assert.ok(typeof v.t === 'string' && v.t.trim(), 'Empty LXX ' + n + ' row ' + (i+1));
     const id = n + '/' + (i+1);
     if (n !== 151) cycle.push(id);
-    return { id, number: v.n };
+    return { id, number: parseInt(v.n,10) };
   });
 }
 
@@ -77,4 +68,36 @@ for (const [i, s] of staseis.entries()) {
 }
 assert.deepEqual(visited, cycle);
 console.log('20 Kathismata, 60 Staseis, ' + visited.length + ' distinct stored rows in order, plus ' + rows[151].length + ' appendix rows.');
-console.warn('Editorial review pending. LXX 51, 53 and 59 begin at 2. LXX 144 has two local labels of 13. See review/numbering.md.');
+
+import {migrateRef} from '../js/references.js';
+import {patterns, response} from '../js/offices.js';
+const oldRefs = new Set();
+for(let n=1;n<=151;n++){
+  const p=read('psalms/lxx/'+String(n).padStart(3,'0')+'.json');
+  const source=new Set(p.verses.map(v=>v.n));
+  if(p.title)source.add('title');
+  // The legacy first row often lived in the heading. Psalm 71 lacked verse 1.
+  const formerlyShared=p.title && p.verses[0].n==='1' && n!==118;
+  const oldCount=p.verses.length-Number(formerlyShared)-Number(n===71);
+  const oldKeys=range(1,oldCount).map(i=>n===144&&i===14?'13-2':
+    String(i+Number([51,53,59].includes(n))-Number(n===144&&i>14)));
+  if(p.title)oldKeys.unshift('title');
+  for(const key of oldKeys){
+    const ref=migrateRef(n+'/'+key);
+    assert.ok(source.has(ref.split('/')[1]),ref);
+    assert.ok(!oldRefs.has(ref),ref);
+    oldRefs.add(ref);
+  }
+}
+assert.equal(oldRefs.size,2531);
+for(const [old,corrected] of Object.entries({'71/title':'71/20','22/title':'22/1','50/1':'50/3','115/4':'115/4a','144/13':'144/13a','144/13-2':'144/14'})){
+  assert.equal(migrateRef(old),corrected);
+}
+assert.deepEqual(patterns.map(p=>p.days.flatMap(([,offices])=>offices.flatMap(([,ids])=>ids)).length),[20,42,39]);
+for(const stasis of [1,2,3]){
+  const full=response({stasis},{fullResponse:true});
+  assert.equal(full.match(/Alleluia,/g).length,3);
+  assert.equal(full.includes('our Hope'),stasis===3);
+  assert.equal(full.includes('Lord, have mercy'),stasis!==3);
+}
+console.log('2,531 legacy addresses resolve uniquely. Office counts and response endings passed.');

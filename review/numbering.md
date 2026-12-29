@@ -20,13 +20,21 @@ The [Orthodox Church in America](https://www.oca.org/liturgics/outlines/septuagi
 
 ## Reproduce
 
-Run `node scripts/check.mjs` with Node 22.12 or newer. This tests every forward and reverse Psalm mapping, primary labels, every Stasis boundary against the Menaion table, the three parts of LXX 118 (1–72, 73–131, 132–176), the separate appendix and ordered coverage of every stored verse row. The inherited edition has 2,376 rows in the cycle and six in the appendix. Some opening lines are in the title field, so these totals measure stored rows only.
+Run `node scripts/check.mjs` with Node 22.12 or newer. This tests every forward and reverse Psalm mapping, primary labels, every Stasis boundary against the Menaion table, the three parts of LXX 118 (1–72, 73–131, 132–176), the separate appendix and ordered coverage of every stored verse row. There are 2,461 verse records in the cycle and seven in the appendix. Numbered superscriptions are shown separately from these records.
 
-## Decisions before a corrected text is released
+## Passage references
 
-1. Restore both parts of the superscriptions of [51](https://ebible.org/eng-Brenton/PSA051.htm), [53](https://ebible.org/eng-Brenton/PSA053.htm) and [59](https://ebible.org/eng-Brenton/PSA059.htm). Each retains only the second part and begins the body at local label 2. The source puts the two header segments at 1 and 2 and begins the body at 3.
-2. Restore source verse boundaries wherever opening words were absorbed into a superscription. For example, [116](https://ebible.org/eng-Brenton/PSA116.htm) has two lines of psalmody. The inherited data puts the opening line in the title field and labels the second line 1.
-3. Preserve both distinct passages currently labelled 13 in [144](https://ebible.org/eng-Brenton/PSA144.htm). The source numbers these **13a and 14**, with 13 in the preceding row. Correct the whole Psalm together, including its opening line.
-4. Prefer source labels as strings after approval. Keep a translation table for old links, bookmarks and progress that accounts for repeated labels and movement of material between fields. Recheck every source row and replace the inherited regression snapshot in the same change.
+New direct links use `#/brenton/{LXX Psalm}/{verse or title}`. Even with MT headings, verse numbers continue to follow the cited Brenton source. A heading can share its label with an opening line. In four Psalms the superscription spans labels 1 and 2, so the first line of prayer starts at 3.
 
-The current integrity test explicitly preserves the exceptional labels while these proposals await approval. Until then, local verse labels should be treated as reading aids. A Psalm heading in Hebrew numbering does not convert local verse references into Hebrew citations.
+[Legacy mapping](../js/references.js) converts old `#/psalm/{Psalm}/{row}` addresses, bookmarks, backup files and saved places. The migration is applied once when reading version 1. Current backups use version 2.
+
+| Old address | Brenton address | Reason |
+|---|---|---|
+| 22/title | 22/1 | Opening had been absorbed into the heading |
+| 50/1 | 50/3 | Two-part heading |
+| 71/title | 71/20 | Closing notice previously at the top |
+| 115/4 | 115/4a | Lettered source label |
+| 144/13 | 144/13a | First of two old 13 records |
+| 144/13-2 | 144/14 | Second old 13 record |
+
+The regression test checks all 2,531 earlier addresses for unique targets. In the 84 merged headings the old combined bookmark points to the restored opening line. A separate heading bookmark is now available.

@@ -11,12 +11,8 @@ const pool = new Map()
 export function psalm(n){
  if(!keys.includes(n)) throw Error('Unknown Psalm')
  if(!pool.has(n)) pool.set(n,json(`./data/psalms/lxx/${String(n).padStart(3,'0')}.json`).then(p=>{
-   const seen=new Set()
    for(const v of p.verses){
-     const repeat=seen.has(v.n)
-     v.key=String(v.n)+(repeat?'-2':'')
-     seen.add(v.n)
-     v.label=String(v.n)+(p.verses.filter(x=>x.n===v.n).length>1?(repeat?'·ii':'·i'):'')
+     v.key=v.label=String(v.n)
    }
    return p
  }).catch(e=>{pool.delete(n);throw e}))

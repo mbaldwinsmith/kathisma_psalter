@@ -1,33 +1,40 @@
 {
   "lxx": 120,
-  "title": "A Song of Degrees. I lifted up mine eyes to the mountains, whence my help shall come.",
+  "title": "A Song of Degrees.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "I lifted up mine eyes to the mountains, whence my help shall come."
+    },
+    {
+      "n": "2",
       "t": "My help shall come from the Lord, who made the heaven and the earth."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "Let not thy foot be moved; and let not thy keeper slumber."
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "Behold, he that keeps Israel shall not slumber nor sleep."
     },
     {
-      "n": 4,
+      "n": "5",
       "t": "The Lord shall keep thee: the Lord is thy shelter upon thy right hand."
     },
     {
-      "n": 5,
+      "n": "6",
       "t": "The sun shall not burn thee by day, neither the moon by night."
     },
     {
-      "n": 6,
+      "n": "7",
       "t": "May the Lord preserve thee from all evil: the Lord shall keep thy soul."
     },
     {
-      "n": 7,
+      "n": "8",
       "t": "The Lord shall keep thy coming in, and thy going out, from henceforth and even for ever."
     }
   ]

@@ -1,11 +1,16 @@
-const defaults={version:1,current:{kathisma:1,stasis:1},cycle:1,numbering:'lxx',theme:'auto',fontScale:1,alleluia:true,
+import {migrateRef} from './references.js'
+import {entries} from './offices.js'
+const defaults={version:2,fullResponse:false,calendar:null,offices:{},current:{kathisma:1,stasis:1},cycle:1,numbering:'lxx',theme:'auto',fontScale:1,alleluia:true,
  leading:1.56,width:32,showNumbers:true,goal:0,count:0,marks:[],place:null,history:[]}
 export const indexOf=({kathisma,stasis})=>(kathisma-1)*3+stasis-1
 const range=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max
-const validRef=s=>typeof s==='string'&&/^(?:[1-9]|[1-9]\d|1[0-4]\d|15[01])\/(?:title|[1-9]\d{0,2}(?:-2)?)$/.test(s)
+const validRef=s=>typeof s==='string'&&/^(?:[1-9]|[1-9]\d|1[0-4]\d|15[01])\/(?:title|[1-9]\d{0,2}a?)$/.test(s)
 export function validate(raw){
  const s={...defaults}
- if(!raw?.current||raw.version!==1)throw Error()
+ if(!raw?.current||![1,2].includes(raw.version))throw Error()
+ if(raw.version===1){
+   raw={...raw,version:2,marks:(raw.marks||[]).map(migrateRef),place:migrateRef(raw.place||null)}
+ }
  for(const k of Object.keys(s))if(Object.hasOwn(raw,k))s[k]=raw[k]
  if(!range(s.current.kathisma,1,20)||!range(s.current.stasis,1,3)||
  !range(s.cycle,1,1e7)||!['lxx','masoretic'].includes(s.numbering)||
@@ -14,6 +19,11 @@ export function validate(raw){
  !range(s.goal,0,60)||!range(s.count,0,60)||typeof s.alleluia!=='boolean'||typeof s.showNumbers!=='boolean'||
  !Array.isArray(s.marks)||!s.marks.every(validRef)||!Array.isArray(s.history)||
  (s.place!==null&&!validRef(s.place)))throw Error()
+ if(typeof s.fullResponse!=='boolean'||!s.offices||Array.isArray(s.offices)||typeof s.offices!=='object')throw Error()
+ if(s.calendar!==null&&(!Array.isArray(s.calendar)||s.calendar.length!==2||!range(s.calendar[0],0,2)||!range(s.calendar[1],0,6)))throw Error()
+ for(const [id,pos] of Object.entries(s.offices)){
+   if(!entries.has(id)||!range(pos.step,0,entries.get(id).steps.length-1)||(pos.place!==null&&!validRef(pos.place)))throw Error()
+ }
  s.marks=[...new Set(s.marks)]
  return s
 }

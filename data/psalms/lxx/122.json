@@ -1,17 +1,24 @@
 {
   "lxx": 122,
-  "title": "A Song of Degrees. Unto thee who dwellest in heaven have I lifted up mine eyes.",
+  "title": "A Song of Degrees.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "Unto thee who dwellest in heaven have I lifted up mine eyes."
+    },
+    {
+      "n": "2",
       "t": "Behold, as the eyes of servants are directed to the hands of their masters, and as the eyes of a maid-servant to the hands of her mistress; so our eyes are directed to the Lord our God, until he have mercy upon us."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "Have pity upon us, O Lord, have pity upon us: for we are exceedingly filled with contempt."
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "Yea, our soul has been exceedingly filled with it: let the reproach be to them that are at ease, and contempt to the proud."
     }
   ]

@@ -1,93 +1,100 @@
 {
   "lxx": 93,
-  "title": "A Psalm of David for the fourth day of the week. The Lord is a God of vengeance; the God of vengeance has declared himself.",
+  "title": "A Psalm of David for the fourth day of the week.",
+  "titleLabels": [
+    "1"
+  ],
   "verses": [
     {
-      "n": 1,
+      "n": "1",
+      "t": "The Lord is a God of vengeance; the God of vengeance has declared himself."
+    },
+    {
+      "n": "2",
       "t": "Be thou exalted, thou that judgest the earth: render a reward to the proud."
     },
     {
-      "n": 2,
+      "n": "3",
       "t": "How long shall sinners, O Lord, how long shall sinners boast?"
     },
     {
-      "n": 3,
+      "n": "4",
       "t": "They will utter and speak unrighteousness; all the workers of iniquity will speak so."
     },
     {
-      "n": 4,
+      "n": "5",
       "t": "They have afflicted thy people, O Lord, and hurt thine heritage."
     },
     {
-      "n": 5,
+      "n": "6",
       "t": "They have slain the widow and fatherless, and murdered the stranger."
     },
     {
-      "n": 6,
+      "n": "7",
       "t": "And they said, The Lord shall not see, neither shall the God of Jacob understand."
     },
     {
-      "n": 7,
+      "n": "8",
       "t": "Understand now, ye simple among the people; and ye fools, at length be wise."
     },
     {
-      "n": 8,
+      "n": "9",
       "t": "He that planted the ear, does he not hear? or he that formed the eye, does not he perceive?"
     },
     {
-      "n": 9,
+      "n": "10",
       "t": "He that chastises the heathen, shall not he punish, even he that teaches man knowledge?"
     },
     {
-      "n": 10,
+      "n": "11",
       "t": "The Lord knows the thoughts of men, that they are vain."
     },
     {
-      "n": 11,
+      "n": "12",
       "t": "Blessed is the man whomsoever thou shalt chasten, O Lord, and shalt teach him out of thy law;"
     },
     {
-      "n": 12,
+      "n": "13",
       "t": "to give him rest from evil days, until a pit be digged for the sinful one."
     },
     {
-      "n": 13,
+      "n": "14",
       "t": "For the Lord will not cast off his people, neither will he forsake his inheritance;"
     },
     {
-      "n": 14,
+      "n": "15",
       "t": "until righteousness return to judgment, and all the upright in heart shall follow it. Pause."
     },
     {
-      "n": 15,
+      "n": "16",
       "t": "Who will rise up for me against the transgressors? or who will stand up with me against the workers of iniquity?"
     },
     {
-      "n": 16,
+      "n": "17",
       "t": "If the Lord had not helped me, my soul had almost sojourned in Hades."
     },
     {
-      "n": 17,
+      "n": "18",
       "t": "If I said, My foot has been moved;"
     },
     {
-      "n": 18,
+      "n": "19",
       "t": "thy mercy, O Lord, helped me. O Lord, according to the multitude of my griefs within my heart, thy consolations have soothed my soul."
     },
     {
-      "n": 19,
+      "n": "20",
       "t": "Shall the throne of iniquity have fellowship with thee, which frames mischief by an ordinance?"
     },
     {
-      "n": 20,
+      "n": "21",
       "t": "They will hunt for the soul of the righteous, and condemn innocent blood."
     },
     {
-      "n": 21,
+      "n": "22",
       "t": "But the Lord was my refuge; and my God the helper of my hope."
     },
     {
-      "n": 22,
+      "n": "23",
       "t": "And he will recompense to them their iniquity and their wickedness: the Lord our God shall utterly destroy them."
     }
   ]
